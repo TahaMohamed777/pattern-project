@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/autoconfig/code">
+        <file alias="src/components/CarFactory.hpp">../src/components/CarFactory.hpp</file>
+        <file alias="src/components/Car.hpp">../src/components/Car.hpp</file>
+        <file alias="src/decorators/CarDecorator.cpp">../src/decorators/CarDecorator.cpp</file>
+        <file alias="src/decorators/CarDecorator.hpp">../src/decorators/CarDecorator.hpp</file>
+        <file alias="src/decorators/Options.hpp">../src/decorators/Options.hpp</file>
+        <file alias="src/payments/PaymentStrategy.cpp">../src/payments/PaymentStrategy.cpp</file>
+        <file alias="src/payments/PaymentStrategy.hpp">../src/payments/PaymentStrategy.hpp</file>
+    </qresource>
+</RCC>
