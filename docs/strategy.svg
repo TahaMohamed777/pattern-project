@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="736" viewBox="0 0 1200 736" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">AutoConfig · Strategy</title>
+  <desc id="chart-desc">Strategy class diagram showing the controller, payment context, quote, and three concrete payment strategies.</desc>
+  <style>
+    .class-box { fill: #fffefa; stroke: #69787c; stroke-width: 1.2; }
+    .product { fill: #cde6de; }
+    .creator { fill: #d6e3f2; }
+    .context { fill: #f3dfbd; }
+    .strategy { fill: #d9e9df; }
+    .result { fill: #e6e0ee; }
+    .products-panel { fill: #edf5f0; stroke: #a4bdb1; }
+    .creators-panel { fill: #edf2f9; stroke: #a9bbcf; }
+    .context-panel { fill: #f7f1e5; stroke: #c8b69a; }
+    .note { fill: #f4ead7; stroke: #d1bc9b; }
+    .divider { fill: none; stroke: #9ca9aa; stroke-width: 1; }
+    .solid, .dashed { fill: none; stroke: #344348; stroke-width: 1.7; stroke-linejoin: round; }
+    .dashed { stroke-dasharray: 6 4; }
+  </style>
+  <rect width="1200" height="736" fill="#fbfaf6"/>
+  <text x="34" y="57" font-family="Segoe UI" font-size="32" font-weight="700" fill="#26343a" >AutoConfig · Strategy</text>
+  <rect x="34" y="79" width="1132" height="65" rx="7" class="note"/>
+<text x="52" y="105" font-family="Segoe UI" font-size="16" font-weight="400" fill="#26343a" >Checkout sends the decorated car's total to PaymentContext.</text>
+<text x="52" y="127" font-family="Segoe UI" font-size="14" font-weight="400" fill="#43565c" >The context delegates the quote calculation to its active strategy. Switching strategies preserves the configured car.</text>
+<rect x="34" y="162" width="546" height="493" rx="9" class="context-panel"/>
+<text x="54" y="195" font-family="Segoe UI" font-size="20" font-weight="700" fill="#26343a" >Client, context and quote</text>
+<rect x="607" y="162" width="559" height="493" rx="9" class="products-panel"/>
+<text x="627" y="195" font-family="Segoe UI" font-size="20" font-weight="700" fill="#26343a" >Interchangeable payment strategies</text>
+<path d="M296 279V309" class="solid"/>
+<path d="M296 279l-5 8 5 8 5-8Z" fill="#344348"/>
+<path d="M533 356H598V257H644" class="solid"/>
+<path d="M533 356l8-5 8 5-8 5Z" fill="#344348"/>
+<text x="626" y="247" font-family="Segoe UI" font-size="14" font-weight="400" fill="#43565c" >1</text>
+<path d="M296 434V473" class="dashed"/>
+<path d="M291 462L296 473 301 462" fill="none" stroke="#344348" stroke-width="1.5"/>
+<path d="M1096 361H1134V251H1096" class="solid"/>
+<path d="M1107 246L1096 251 1107 256Z" fill="#fbfaf6" stroke="#344348" stroke-width="1.5"/>
+<path d="M1096 464H1134V361" class="solid"/>
+<path d="M1096 567H1134V464" class="solid"/>
+<rect x="62" y="200" width="471" height="79" rx="5" class="class-box"/>
+<path d="M67 201H528Q532 201 532 205V235H63V205Q63 201 67 201Z" class="context"/>
+<path d="M62 235H533" class="divider"/>
+<text x="76" y="223" font-family="Segoe UI" font-size="18" font-weight="700" fill="#26343a" >ConfiguratorController</text>
+<text x="519" y="223" font-family="Segoe UI" font-size="13" font-weight="600" fill="#40535a" text-anchor="end">Client</text>
+<text x="76" y="255" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ selectPayment(method: int)</text>
+<text x="76" y="274" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ paymentQuote() const : QVariantMap</text>
+<rect x="62" y="309" width="471" height="125" rx="5" class="class-box"/>
+<path d="M67 310H528Q532 310 532 314V344H63V314Q63 310 67 310Z" class="context"/>
+<path d="M62 344H533" class="divider"/>
+<text x="76" y="332" font-family="Segoe UI" font-size="18" font-weight="700" fill="#26343a" >PaymentContext</text>
+<text x="519" y="332" font-family="Segoe UI" font-size="13" font-weight="600" fill="#40535a" text-anchor="end">Context</text>
+<text x="76" y="364" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >- strategy_ : std::unique_ptr&lt;PaymentStrategy&gt;</text>
+<text x="76" y="383" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ setStrategy(strategy) : void</text>
+<text x="76" y="402" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ calculatePayment(vehicleDollars: int) : PaymentQuote</text>
+<rect x="62" y="473" width="471" height="161" rx="5" class="class-box"/>
+<path d="M67 474H528Q532 474 532 478V508H63V478Q63 474 67 474Z" class="result"/>
+<path d="M62 508H533" class="divider"/>
+<text x="76" y="496" font-family="Segoe UI" font-size="18" font-weight="700" fill="#26343a" >PaymentQuote</text>
+<text x="519" y="496" font-family="Segoe UI" font-size="13" font-weight="600" fill="#40535a" text-anchor="end">Result</text>
+<text x="76" y="528" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ vehicleCents : int</text>
+<text x="76" y="547" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ adjustmentCents : int</text>
+<text x="76" y="566" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ payableCents : int</text>
+<text x="76" y="585" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ months : int</text>
+<text x="76" y="604" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ monthlyCents : int</text>
+<rect x="644" y="200" width="452" height="98" rx="5" class="class-box"/>
+<path d="M649 201H1091Q1095 201 1095 205V235H645V205Q645 201 649 201Z" class="strategy"/>
+<path d="M644 235H1096" class="divider"/>
+<text x="658" y="223" font-family="Segoe UI" font-size="18" font-weight="700" fill="#26343a" >PaymentStrategy</text>
+<text x="1082" y="223" font-family="Segoe UI" font-size="13" font-weight="600" fill="#40535a" text-anchor="end">Abstract strategy</text>
+<text x="658" y="255" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ calculatePayment(vehicleDollars: int) : PaymentQuote</text>
+<text x="658" y="274" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ className() const : const char*</text>
+<rect x="644" y="325" width="452" height="90" rx="5" class="class-box"/>
+<path d="M649 326H1091Q1095 326 1095 330V360H645V330Q645 326 649 326Z" class="strategy"/>
+<path d="M644 360H1096" class="divider"/>
+<text x="658" y="348" font-family="Segoe UI" font-size="18" font-weight="700" fill="#26343a" >CashPayment</text>
+<text x="1082" y="348" font-family="Segoe UI" font-size="13" font-weight="600" fill="#40535a" text-anchor="end">Concrete strategy</text>
+<text x="658" y="380" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ calculatePayment(...) : PaymentQuote</text>
+<text x="658" y="399" font-family="Segoe UI" font-size="16" font-weight="400" fill="#26343a" >5% discount · single payment</text>
+<rect x="644" y="428" width="452" height="90" rx="5" class="class-box"/>
+<path d="M649 429H1091Q1095 429 1095 433V463H645V433Q645 429 649 429Z" class="strategy"/>
+<path d="M644 463H1096" class="divider"/>
+<text x="658" y="451" font-family="Segoe UI" font-size="18" font-weight="700" fill="#26343a" >InstallmentPayment</text>
+<text x="1082" y="451" font-family="Segoe UI" font-size="13" font-weight="600" fill="#40535a" text-anchor="end">Concrete strategy</text>
+<text x="658" y="483" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ calculatePayment(...) : PaymentQuote</text>
+<text x="658" y="502" font-family="Segoe UI" font-size="16" font-weight="400" fill="#26343a" >10% additional cost · 24 months</text>
+<rect x="644" y="531" width="452" height="90" rx="5" class="class-box"/>
+<path d="M649 532H1091Q1095 532 1095 536V566H645V536Q645 532 649 532Z" class="strategy"/>
+<path d="M644 566H1096" class="divider"/>
+<text x="658" y="554" font-family="Segoe UI" font-size="18" font-weight="700" fill="#26343a" >BankFinancing</text>
+<text x="1082" y="554" font-family="Segoe UI" font-size="13" font-weight="600" fill="#40535a" text-anchor="end">Concrete strategy</text>
+<text x="658" y="586" font-family="Consolas" font-size="14" font-weight="400" fill="#27394d" >+ calculatePayment(...) : PaymentQuote</text>
+<text x="658" y="605" font-family="Segoe UI" font-size="16" font-weight="400" fill="#26343a" >15% additional cost · 36 months</text>
+<path d="M54 691H91" class="solid"/>
+<path d="M80 696L91 691 80 686Z" fill="#fbfaf6" stroke="#344348" stroke-width="1.5"/>
+<text x="103" y="697" font-family="Segoe UI" font-size="14" font-weight="400" fill="#43565c" >Inherits</text>
+<path d="M227 691H264" class="solid"/>
+<path d="M227 691l8-5 8 5-8 5Z" fill="#344348"/>
+<text x="276" y="697" font-family="Segoe UI" font-size="14" font-weight="400" fill="#43565c" >Owns</text>
+<path d="M367 691H404" class="dashed"/>
+<path d="M393 696L404 691 393 686" fill="none" stroke="#344348" stroke-width="1.5"/>
+<text x="416" y="697" font-family="Segoe UI" font-size="14" font-weight="400" fill="#43565c" >Returns a quote</text>
+<text x="1146" y="697" font-family="Segoe UI" font-size="14" font-weight="400" fill="#43565c" text-anchor="end">All three payment classes implement the same calculation interface.</text>
+</svg>
